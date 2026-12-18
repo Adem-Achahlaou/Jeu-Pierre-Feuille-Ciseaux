@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pierre–Feuille–Ciseaux — TP Web</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-app">
+    <header class="app-header">
+      <h1>Pierre – Feuille – Ciseaux</h1>
+      <p class="subtitle">Premier à 5 points remporte la partie</p>
+    </header>
+
+    <section class="scoreboard" aria-label="Tableau des scores">
+      <article class="score-card">
+        <span class="score-label">Joueur</span>
+        <strong id="player-score" class="score-value">0</strong>
+      </article>
+
+      <div class="score-divider" aria-hidden="true">VS</div>
+
+      <article class="score-card">
+        <span class="score-label">Ordinateur</span>
+        <strong id="computer-score" class="score-value">0</strong>
+      </article>
+    </section>
+
+    <section class="arena" aria-label="Zone de jeu">
+      <div class="choices" role="group" aria-label="Choisissez votre coup">
+        <button type="button" class="choice-btn" data-choice="pierre">
+          <span class="choice-icon" aria-hidden="true">🪨</span>
+          <span class="choice-label">Pierre</span>
+        </button>
+        <button type="button" class="choice-btn" data-choice="feuille">
+          <span class="choice-icon" aria-hidden="true">📄</span>
+          <span class="choice-label">Feuille</span>
+        </button>
+        <button type="button" class="choice-btn" data-choice="ciseaux">
+          <span class="choice-icon" aria-hidden="true">✂️</span>
+          <span class="choice-label">Ciseaux</span>
+        </button>
+      </div>
+
+      <div class="duel" aria-live="polite">
+        <div class="pick-box">
+          <span class="pick-title">Votre choix</span>
+          <div id="player-pick" class="pick-badge">—</div>
+        </div>
+
+        <div class="round-status">
+          <p id="round-result" class="round-result">Choisissez un coup pour commencer</p>
+          <p id="match-banner" class="match-banner"></p>
+        </div>
+
+        <div class="pick-box">
+          <span class="pick-title">Ordinateur</span>
+          <div id="computer-pick" class="pick-badge">—</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="reset-btn" class="reset-btn">Rejouer / Réinitialiser</button>
+      </div>
+    </section>
+
+    <section class="history-section" aria-label="Historique des manches">
+      <div class="history-header">
+        <h2>Historique des manches</h2>
+        <span id="round-counter" class="round-counter">0 manche</span>
+      </div>
+      <ul id="history-list" class="history-list">
+        <li class="history-empty">Aucune manche jouée pour l'instant.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
